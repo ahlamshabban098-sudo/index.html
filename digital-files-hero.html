@@ -1,0 +1,214 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no"><title>رحلة بطل الملفات الرقمية</title>
+<style>
+:root{--dk:#10164D;--pu:#4316A5;--ro:#1749C8;--el:#087BEF;--sk:#5EDCFF;--go:#FFD52A;--ye:#FFC928;--or:#FF8C24;--gr:#20D943;--rd:#F44336;--card:#EAF7FF;--bd:#57B9F5;--tx:#17264A}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;min-height:100vh;font-family:Tahoma,'Segoe UI',Arial,sans-serif;font-weight:700;color:#fff;background:linear-gradient(160deg,var(--dk),var(--pu));overflow-x:hidden}
+.s{display:none;min-height:100vh;padding:14px;flex-direction:column;align-items:center;justify-content:center;position:relative;text-align:center}.s.on{display:flex}
+h1,h2,h3{margin:.3em 0;color:var(--go);text-shadow:0 3px 0 #b06a00,0 0 18px #ffd52a88}
+h1{font-size:clamp(1.8rem,6vw,3.4rem)}h2{font-size:clamp(1.3rem,4vw,2.2rem)}
+.btn{font:inherit;font-size:1.2rem;color:#fff;border:0;border-radius:18px;padding:12px 26px;margin:6px;cursor:pointer;background:linear-gradient(var(--el),var(--ro));box-shadow:0 6px 0 #0b2a85,0 0 16px #5edcff66;transition:.1s}
+.btn:active{transform:translateY(5px);box-shadow:0 1px 0 #0b2a85}
+.big{font-size:1.7rem;padding:16px 44px;background:linear-gradient(var(--gr),#0f9a2a);box-shadow:0 7px 0 #0a6a1c,0 0 24px #20d94388;animation:pulse 1.6s infinite}
+.gold{background:linear-gradient(var(--go),var(--or));color:#4a2a00;box-shadow:0 6px 0 #a35a00}
+@keyframes pulse{50%{transform:scale(1.07)}}
+.panel{background:var(--card);color:var(--tx);border:5px solid var(--bd);border-radius:26px;padding:18px;width:min(760px,100%);box-shadow:0 0 0 4px var(--go),0 10px 30px #0008;text-align:right}
+.panel h2{color:var(--tx);text-shadow:none}
+/* cover */
+#scene{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.fl{position:absolute;left:var(--x);top:var(--y);font-size:var(--s,2.6rem);animation:fl 5s ease-in-out var(--d) infinite;filter:drop-shadow(0 0 10px #5edcff)}
+@keyframes fl{50%{transform:translateY(-22px) rotate(12deg)}}
+.sp{animation:sp 9s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
+.tw{animation:tw 2s ease-in-out var(--d) infinite}@keyframes tw{50%{opacity:.25;transform:scale(.6)}}
+.mas{filter:drop-shadow(0 10px 14px #0007);animation:bn 2.4s ease-in-out infinite}@keyframes bn{50%{transform:translateY(-14px)}}
+.bin{position:absolute;color:#5edcff55;font-size:1.2rem;animation:dn 8s linear var(--d) infinite;left:var(--x)}@keyframes dn{from{top:-5%}to{top:105%}}
+.cv{position:relative;z-index:2}
+.cr{font-size:.95rem;background:#0006;border-radius:14px;padding:6px 14px;margin-top:10px}
+/* game */
+.hud{display:flex;gap:10px;align-items:center;justify-content:space-between;background:#10164Dcc;border:3px solid var(--sk);border-radius:20px;padding:8px 14px;width:min(760px,100%);margin-bottom:8px;flex-wrap:wrap}
+.av{font-size:2rem;background:#fff;border-radius:50%;width:48px;height:48px;display:grid;place-items:center}
+.bar{height:14px;background:#0005;border-radius:9px;overflow:hidden;width:100%}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--gr),var(--go));transition:.5s}
+.sub{width:min(760px,100%);margin-bottom:8px}
+.opts{display:grid;gap:12px;margin-top:14px}
+.opt{font:inherit;font-size:1.25rem;color:var(--tx);background:#fff;border:3px solid var(--el);border-radius:30px;padding:14px;cursor:pointer;transition:.15s;text-align:center}
+.opt:hover:not(:disabled){transform:scale(1.03);box-shadow:0 0 14px var(--sk)}
+.opt.g{background:var(--gr);border-color:#0a8a1f;color:#fff}.opt.r{background:var(--rd);border-color:#a01;color:#fff}.opt.g2{border-color:var(--gr);box-shadow:0 0 12px var(--gr)}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:10px}.cols .opt{font-size:1rem;padding:12px 6px}
+.pk{border-width:5px}.num{display:inline-block;background:var(--go);color:#000;border-radius:50%;width:26px;height:26px;margin-inline-start:6px}
+.ov{position:fixed;inset:0;background:#050830dd;z-index:50;display:none;align-items:center;justify-content:center;padding:14px;overflow:auto}.ov.on{display:flex}
+.fb{background:linear-gradient(#1a2a8a,#321a80);border:5px solid var(--go);border-radius:28px;padding:20px;text-align:center;max-width:520px;width:100%;animation:pop .4s}
+@keyframes pop{from{transform:scale(.4);opacity:0}}
+.fb.ok h2{color:var(--gr)}.fb.no h2{color:#ff9a4a}
+.xp{display:inline-block;background:var(--gr);color:#000;border-radius:14px;padding:4px 12px;font-size:1.3rem}
+.badge{font-size:5rem;width:140px;height:140px;margin:10px auto;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle,#fff6a8,var(--go) 55%,var(--or));border:6px solid #fff3;box-shadow:0 0 40px var(--go),inset 0 -8px 0 #0003;animation:zoom 1s cubic-bezier(.2,1.6,.4,1)}
+@keyframes zoom{from{transform:scale(0) rotate(-180deg)}}
+.badge.lk{filter:grayscale(1) brightness(.5);box-shadow:none;animation:none}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;width:min(900px,100%)}
+.lc{background:var(--card);color:var(--tx);border:4px solid var(--bd);border-radius:20px;padding:12px;text-align:center}.lc.lock{opacity:.55;filter:grayscale(.7)}.lc.done{border-color:var(--gr)}
+.lc h3{color:var(--tx);text-shadow:none;font-size:1.1rem}.lc p{font-size:.9rem;margin:4px 0}.st{display:inline-block;border-radius:10px;padding:2px 10px;color:#fff;font-size:.85rem}
+.sb{font-size:3rem;margin:0}
+/* mission */
+.files{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;min-height:100px;margin:10px 0}
+.fi{background:#fff;color:var(--tx);border:3px solid var(--sk);border-radius:14px;padding:8px 12px;cursor:grab;touch-action:none;user-select:none;font-size:1rem;z-index:5}
+.fi.drag{position:fixed;z-index:99;box-shadow:0 8px 20px #000a;transform:scale(1.1)}
+.fo{display:flex;gap:10px;width:min(900px,100%);justify-content:center}
+.fd{flex:1;border-radius:18px;padding:12px 4px;font-size:1.1rem;color:#fff;border-bottom:7px solid #0004;transition:.2s}.fd.hov{transform:scale(1.07);box-shadow:0 0 20px #fff}.fd b{font-size:2.4rem;display:block}
+#snd{position:fixed;top:8px;left:8px;z-index:90;display:flex;gap:6px;align-items:center;background:#000a;border-radius:20px;padding:4px 8px}#snd button{font-size:1.4rem;background:none;border:0;cursor:pointer}#snd input{width:70px}
+#cf{position:fixed;inset:0;pointer-events:none;z-index:80}
+</style></head><body>
+<canvas id="cf"></canvas>
+<div id="snd"><button id="mute" aria-label="الصوت">🔊</button><input id="vol" type="range" min="0" max="1" step=".05" value=".7"></div>
+<div class="ov" id="ov"></div>
+
+<section class="s on" id="cover"><div id="scene"></div>
+<div class="cv"><div class="cr">جامعة عين شمس - كلية التربية النوعية | قسم تكنولوجيا التعليم</div>
+<div class="cr">مقرر: طرق واستراتيجيات التدريس في التخصص</div>
+<div id="cmas"></div>
+<h1>رحلة بطل الملفات الرقمية</h1><h2>الملفات الرقمية وكيفية التعامل معها</h2>
+<p style="font-size:1.2rem">مغامرة تعليمية تفاعلية<br>استعد لاكتشاف عالم الملفات والمجلدات!</p>
+<button class="btn big" onclick="show('how')">ابدأ المغامرة</button><br>
+<button class="btn" onclick="show('how')">تعليمات اللعبة</button><button class="btn" onclick="show('about')">عن اللعبة</button>
+<div class="cr">درس ICT لتلاميذ الصف الخامس الابتدائي | إعداد الطالبة: أحلام شعبان حسن عبدالجواد | تحت إشراف: م.م/ مها محمود | المجموعة: أ</div></div></section>
+
+<section class="s" id="how"><div class="panel"><h2>كيف تلعب؟</h2><p><b>مرحبًا بك أيها البطل!</b><br>أمامك ستة مستويات تعليمية، وفي كل مستوى خمسة أسئلة. أجب عن الأسئلة واجمع النقاط، واحصل على الشارات الذهبية، حتى تصبح بطل الملفات الرقمية.</p>
+<b>قواعد اللعب:</b><ul style="line-height:1.9"><li>تتكون اللعبة من ستة مستويات.</li><li>يحتوي كل مستوى على خمسة أسئلة.</li><li>لكل سؤال محاولة واحدة فقط.</li><li>لا يمكن تغيير الإجابة بعد اعتمادها.</li><li>الإجابة الصحيحة تمنحك 10 نقاط XP.</li><li>الإجابة الخاطئة تخصم قلبًا واحدًا.</li><li>تظهر التغذية الراجعة بعد كل إجابة.</li><li>يجب إكمال المستوى للانتقال إلى المستوى التالي.</li><li>تحصل على شارة عند اجتياز كل مستوى.</li></ul>
+<div style="text-align:center"><button class="btn big" onclick="sfx.start();show('map');renderMap()">هيا نبدأ!</button></div></div></section>
+
+<section class="s" id="about"><div class="panel"><h2>عن اللعبة</h2><p>لعبة «رحلة بطل الملفات الرقمية» لتلاميذ الصف الخامس الابتدائي في مادة تكنولوجيا المعلومات والاتصالات، من درس «الملفات الرقمية وكيفية التعامل معها». ست مستويات و30 سؤالًا ومهمة كبرى لفرز الملفات.</p><div style="text-align:center"><button class="btn" onclick="show('cover')">رجوع</button></div></div></section>
+
+<section class="s" id="map"><h2>جدول مستويات وتحديات الدرس</h2><div class="grid" id="mapg"></div><div><button class="btn gold" onclick="show('badges');renderBadges()">🏅 الشارات</button><button class="btn" onclick="show('cover')">الغلاف</button></div></section>
+
+<section class="s" id="game" style="justify-content:flex-start"><div id="hudw" style="width:100%;display:flex;flex-direction:column;align-items:center"></div><div class="panel" id="qb"></div></section>
+
+<section class="s" id="mis" style="justify-content:flex-start"><h2>المهمة الكبرى: فرز الملفات العشوائية!</h2><div class="hud" id="mh"></div><div class="sub"><div class="bar"><i id="mb" style="width:0"></i></div></div>
+<p style="font-size:1.2rem;margin:4px">اسحب كل ملف وضعه في المجلد المناسب له قبل انتهاء الوقت!</p><div class="files" id="mf"></div><div class="fo" id="mfo"></div></section>
+
+<section class="s" id="badges"><h2>شاشة الشارات والمكافآت</h2><div class="grid" id="bg"></div><button class="btn" onclick="show(S.fin?'final':'map')">رجوع</button></section>
+
+<section class="s" id="final"><h1>🏆 مبروك يا بطل الملفات الرقمية!</h1><div id="fm"></div><div class="panel" id="fs" style="text-align:center"></div><div><button class="btn big" onclick="restart()">إعادة اللعب</button><button class="btn gold" onclick="show('badges');renderBadges()">عرض الشارات</button><button class="btn" onclick="S.fin=0;show('cover')">الخروج</button></div></section>
+
+<script>
+const $=id=>document.getElementById(id);
+/* ===== المؤثرات الصوتية (Web Audio) ===== */
+let AC,MG,NB,vol=.7,snd=true;
+function ac(){if(!AC){AC=new(window.AudioContext||window.webkitAudioContext)();MG=AC.createGain();MG.gain.value=vol;MG.connect(AC.destination);NB=AC.createBuffer(1,AC.sampleRate,AC.sampleRate);const d=NB.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}if(AC.state=='suspended')AC.resume()}
+function tone(f,d,ty='sine',t=0,v=.25){if(!snd)return;ac();const o=AC.createOscillator(),g=AC.createGain(),s=AC.currentTime+t;o.type=ty;o.frequency.setValueAtTime(f,s);g.gain.setValueAtTime(0,s);g.gain.linearRampToValueAtTime(v,s+.02);g.gain.exponentialRampToValueAtTime(.001,s+d);o.connect(g);g.connect(MG);o.start(s);o.stop(s+d+.05)}
+function seq(n,step=.13,ty='triangle',d=.25){n.forEach((f,i)=>tone(f,d,ty,i*step))}
+function clap(n=30,len=1.5){if(!snd)return;ac();for(let i=0;i<n;i++){const s=AC.currentTime+Math.random()*len,o=AC.createBufferSource(),f=AC.createBiquadFilter(),g=AC.createGain();o.buffer=NB;f.type='bandpass';f.frequency.value=1200+Math.random()*2500;g.gain.setValueAtTime(.35,s);g.gain.exponentialRampToValueAtTime(.001,s+.07);o.connect(f);f.connect(g);g.connect(MG);o.start(s,Math.random()*.8,.08)}}
+const sfx={click:()=>tone(700,.07,'square',0,.08),start:()=>seq([523,659,784,1047],.12),
+right:()=>{clap(22,1.2);seq([784,988,1175,1568],.1)},wrong:()=>{tone(180,.25,'sawtooth',0,.18);tone(130,.3,'square',.15,.15)},
+fan:()=>{seq([523,523,523,659,784,659,784,1047],.14,'square',.25);clap(45,2.2)},unlock:()=>seq([880,1109,1319,1760,2093],.08,'sine',.3),
+qs:()=>seq([330,392,494,659],.1,'sawtooth',.2),qw:()=>{seq([523,659,784,1047,1319],.12,'triangle',.3);clap(35,2)},
+fin:()=>{seq([523,659,784,1047,784,1047,1319,1568,1319,1568,2093],.17,'triangle',.3);clap(70,4)}};
+$('mute').onclick=()=>{snd=!snd;$('mute').textContent=snd?'🔊':'🔇'};
+$('vol').oninput=e=>{vol=+e.target.value;if(MG)MG.gain.value=vol;if(vol>0&&!snd){snd=true;$('mute').textContent='🔊'}};
+document.addEventListener('click',e=>{if(e.target.closest('button')&&!e.target.closest('#snd'))sfx.click()},true);
+/* ===== قصاصات الاحتفال ===== */
+const cv=$('cf'),cx=cv.getContext('2d');let P=[],run=0;
+function rs(){cv.width=innerWidth;cv.height=innerHeight}rs();addEventListener('resize',rs);
+function confetti(n=140){const c=['#FFD52A','#20D943','#5EDCFF','#FF8C24','#F44336','#fff'];for(let i=0;i<n;i++)P.push({x:Math.random()*cv.width,y:-20-Math.random()*200,vx:Math.random()*4-2,vy:2+Math.random()*4,r:Math.random()*6,c:c[i%6],a:Math.random()*6,s:5+Math.random()*7});if(!run){run=1;loop()}}
+function loop(){cx.clearRect(0,0,cv.width,cv.height);P.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.a+=.15;cx.save();cx.translate(p.x,p.y);cx.rotate(p.a);cx.fillStyle=p.c;cx.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);cx.restore()});P=P.filter(p=>p.y<cv.height+20);if(P.length)requestAnimationFrame(loop);else{run=0;cx.clearRect(0,0,cv.width,cv.height)}}
+/* ===== شخصية الكمبيوتر ===== */
+const mascot=(m='h',w=150)=>`<svg viewBox="0 0 120 120" width="${w}" class="mas"><rect x="20" y="10" width="80" height="62" rx="12" fill="#eef" stroke="#9ab" stroke-width="3"/><rect x="27" y="17" width="66" height="48" rx="8" fill="#5EDCFF"/><circle cx="48" cy="38" r="7" fill="#fff"/><circle cx="72" cy="38" r="7" fill="#fff"/><circle cx="49" cy="39" r="4" fill="#17264A"/><circle cx="73" cy="39" r="4" fill="#17264A"/>${m=='h'?'<path d="M46 50q14 16 28 0z" fill="#c22"/>':'<path d="M50 55q10-4 20 0" stroke="#17264A" stroke-width="3" fill="none"/><text x="86" y="24" font-size="18">❓</text>'}<rect x="50" y="72" width="20" height="8" fill="#ccd"/><rect x="30" y="80" width="60" height="14" rx="4" fill="#dde" stroke="#9ab" stroke-width="2"/><circle cx="12" cy="55" r="9" fill="#fff" stroke="#9ab"/><circle cx="108" cy="55" r="9" fill="#fff" stroke="#9ab"/><ellipse cx="42" cy="104" rx="12" ry="7" fill="#fff" stroke="#9ab"/><ellipse cx="78" cy="104" rx="12" ry="7" fill="#fff" stroke="#9ab"/>${m=='h'?'':'<text x="2" y="62" font-size="20">🔍</text>'}</svg>`;
+/* غلاف متحرك */
+(function(){const it=[['⚙️','6%','12%',3,'sp'],['⚙️','86%','8%',3.4,'sp'],['⚙️','90%','70%',2.4,'sp'],['⚙️','4%','72%',2.8,'sp'],['⭐','20%','8%',1.8,'tw'],['⭐','75%','20%',1.6,'tw'],['⭐','12%','45%',1.4,'tw'],['⭐','92%','42%',1.8,'tw'],['⭐','50%','4%',1.5,'tw'],['💾','8%','30%',3,''],['📁','80%','55%',3,''],['📁','15%','60%',2.6,''],['🌍','83%','78%',3.4,''],['🧒','22%','82%',3,''],['👧','70%','84%',3,''],['⌨️','45%','90%',2.6,''],['🖱️','60%','72%',2,''],['🎧','30%','25%',2,''],['✉️','72%','6%',2.2,'']];let h='';it.forEach((a,i)=>h+=`<span class="fl ${a[4]}" data-k="${(i%5+1)*7}" style="--x:${a[1]};--y:${a[2]};--s:${a[3]}rem;--d:${(i*.37)%3}s">${a[0]}</span>`);for(let i=0;i<14;i++)h+=`<span class="bin" style="--x:${i*7.4}%;--d:${i*-.9}s">${Math.random()<.5?'01':'10'}1</span>`;$('scene').innerHTML=h;$('cmas').innerHTML=mascot('h',200);
+$('cover').addEventListener('pointermove',e=>{const x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5;document.querySelectorAll('#scene .fl').forEach(el=>{const k=+el.dataset.k;el.style.translate=`${-x*k*3}px ${-y*k*3}px`})})})();
+/* ===== البيانات ===== */
+const TF=['صح','خطأ'];
+const LV=[
+{n:'ملحقات الأجهزة الإلكترونية',g:'أن يعرف المتعلم ملحقات الأجهزة الإلكترونية.',b:'خبير الملحقات',i:'🎧',q:[
+{t:'mc',q:'اختر: أجهزة تُوصل بالحاسوب لمساعدتنا على إدخال البيانات وإنجاز المهام تسمى:',o:['ملحقات الأجهزة','ألعاب الفيديو','برامج الرسم'],a:0},
+{t:'mc',q:'اختر: أي مما يلي يُعد من ملحقات الأجهزة الإلكترونية الخاصة بالحاسوب؟',o:['الماسح الضوئي','الكتاب المدرسي','القلم الورقي'],a:0},
+{t:'tf',q:'صح أم خطأ: تساعدنا ملحقات الأجهزة الإلكترونية عند توصيلها بالحاسوب في إدخال البيانات وإنجاز المهام.',a:0},
+{t:'tf',q:'صح أم خطأ: تُعد لوحة المفاتيح والميكروفون من ملحقات الأجهزة الإلكترونية.',a:0},
+{t:'match',q:'صل / طابق بين الملحق ووظيفته في الحاسوب:',p:[['لوحة المفاتيح','كتابة النصوص والأرقام'],['الميكروفون','إدخال الصوت'],['الماسح الضوئي','إدخال الصور والمستندات الورقية'],['كاميرا الويب','إدخال مقاطع الفيديو والتواصل المرئي']]}]},
+{n:'القرص الصلب ووحدة الفلاش ميموري',g:'أن يميز المتعلم بين القرص الصلب ووحدة الفلاش ميموري.',b:'مستكشف وسائط التخزين',i:'💾',q:[
+{t:'mc',q:'اختر: يتميز القرص الصلب بأنه:',o:['صغير الحجم','ذو سعة تخزينية كبيرة جدًا','إدخال الأصوات ومقاطع الفيديو'],a:1},
+{t:'mc',q:'اختر: جهاز صغير يسهل حمله لنقل الملفات من حاسب لآخر:',o:['القرص الصلب','وحدة المفاتيح','الفلاش ميموري'],a:2},
+{t:'mc',q:'اختر: وحدة التخزين التي تظل مثبتة بشكل دائم داخل الحاسوب هي:',o:['القرص الصلب','كابل الشاشة','الفلاش ميموري'],a:0},
+{t:'tf',q:'صح أم خطأ: وحدة الفلاش ميموري تُستخدم لنقل الملفات بين الأجهزة المختلفة.',a:0},
+{t:'tf',q:'صح أم خطأ: يتميز القرص الصلب بصغر سعته التخزينية وصعوبة حفظ الملفات.',a:1}]},
+{n:'قواعد الأمان الرقمي',g:'أن يذكر المتعلم قواعد الأمان الرقمي لتجنب مخاطر وسائط التخزين المجهولة.',b:'حارس الأمان الرقمي',i:'🛡️',q:[
+{t:'mc',q:'اختر: قبل فتح ملفات الآخرين ميموري يجب فحصها ببرنامج:',o:['الرسام','مكافحة الفيروسات','الماسح الضوئي'],a:1},
+{t:'mc',q:'اختر: توصيل فلاش ميموري مجهولة بالحاسوب قد يسبب:',o:['تحسين الصوت','إغلاق الشاشة','الإصابة بالفيروسات'],a:2},
+{t:'mc',q:'اختر: التصرف الآمن عند استعارة فلاش ميموري هو:',o:['فتح ملفاتها فورًا','فحصها قبل الفتح','إيقاف تشغيل الحاسوب'],a:1},
+{t:'tf',q:'صح أم خطأ: يفضل توصيل أي فلاش ميموري نجدها بحاسوبنا دون فحص.',a:1},
+{t:'tf',q:'صح أم خطأ: يمكن استخدام فلاش ميموري مجهول المصدر.',a:1}]},
+{n:'إدارة وتنظيم المجلدات',g:'أن يصف المتعلم عملية إدارة الملفات وتنظيمها في مجلدات.',b:'مكتشف المجلدات',i:'📁',q:[
+{t:'mc',q:'اختر: الهدف من إدارة وتنظيم الملفات داخل الحاسوب هو:',o:['سهولة العثور عليها وتوفير الوقت','مسح الملفات تلقائيًا','إيقاف تشغيل الشاشة'],a:0},
+{t:'mc',q:'اختر: تشبه المجلدات الصناديق التي نضع بداخلها:',o:['أقراصًا صلبة مكسورة','ملفات متشابهة لتنظيمها','أوراقًا مبللة'],a:1},
+{t:'mc',q:'اختر: يمكن وضع مجلدات فرعية أصغر داخل:',o:['المجلد الرئيسي','لوحة المفاتيح','كابل الكهرباء'],a:0},
+{t:'tf',q:'صح أم خطأ: يمكن أن يحتوي المجلد الرئيسي على مجلدات فرعية داخله.',a:0},
+{t:'tf',q:'صح أم خطأ: تنظيم الملفات داخل مجلدات يجعل الحاسوب فوضويًا ويصعب الوصول إليها.',a:1}]},
+{n:'تسمية وحفظ ونقل الملفات',g:'أن يوضح المتعلم قواعد تسمية وحفظ ونقل الملفات داخل الحاسب.',b:'خبير التسمية والتنظيم',i:'🏅',q:[
+{t:'mc',q:'اختر: عند حفظ الصور والفيديوهات يفضل تسميتها باسم واضح يتضمن:',o:['تاريخ التقاطها','اسم المعالج','محتويات الصور'],a:0},
+{t:'mc',q:'اختر: أي من الأسماء التالية يعد الأفضل لتسمية ملف واجب مادة العلوم؟',o:['ملف 1','واجب_العلوم_أكتوبر','جديد'],a:1},
+{t:'mc',q:'اختر: عندما نريد إعادة ترتيب جهازنا يمكننا نقل الملفات من مكان لآخر بهدف:',o:['حذفها نهائيًا','تسميتها','تنظيمها'],a:2},
+{t:'tf',q:'صح أم خطأ: يفضل اختيار أسماء واضحة للملفات لمعرفة محتواها بسهولة.',a:0},
+{t:'tf',q:'صح أم خطأ: يمكننا نقل الملفات من مكان لآخر داخل جهاز الحاسب لتنظيمها.',a:0}]},
+{n:'خطوات إنشاء مجلد جديد',g:'أن يتقن المتعلم خطوات إنشاء مجلد جديد على الحاسب بدقة.',b:'محترف المجلدات',i:'👑',q:[
+{t:'mc',q:'اختر: لفتح القائمة لإنشاء مجلد جديد نضغط في مساحة فارغة على:',o:['زر الفأرة الأيمن','زر الفأرة الأيسر','لوحة المفاتيح'],a:0},
+{t:'mc',q:'اختر: لتثبيت اسم المجلد بعد كتابته نضغط من لوحة المفاتيح على زر:',o:['Enter','Shift','New'],a:0},
+{t:'order',q:'رتب خطوات إنشاء المجلد (اضغط الخطوات بالترتيب الصحيح):',s:['نضغط بزر الفأرة الأيمن في مساحة فارغة','نختار New ثم Folder','نكتب اسم المجلد المطلوب','نضغط على Enter لتثبيت الاسم']},
+{t:'tf',q:'صح أم خطأ: يظهر المجلد الجديد في البداية باسم مؤقت هو «مجلد جديد».',a:0},
+{t:'tf',q:'صح أم خطأ: نضغط بزر الفأرة الأيسر على كلمة Folder لإنشاء المجلد.',a:0}]}];
+/* ===== الحالة والحفظ ===== */
+const S={lv:0,q:0,h:3,lok:0,lbad:0,locked:false,res:{},badges:[],mres:null,fin:0};
+try{Object.assign(S,JSON.parse(localStorage.getItem('dfh')||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem('dfh',JSON.stringify({res:S.res,badges:S.badges,mres:S.mres}))}catch(e){}};
+const show=id=>{document.querySelectorAll('.s').forEach(s=>s.classList.toggle('on',s.id==id));scrollTo(0,0)};
+const ov=h=>{$('ov').innerHTML=h;$('ov').classList.add('on')},cov=()=>$('ov').classList.remove('on');
+const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const totXP=ex=>Object.keys(S.res).reduce((s,k)=>s+(k==ex?0:S.res[k].ok*10),0);
+const hearts=()=>'❤️'.repeat(Math.max(S.h,0))+'🖤'.repeat(3-Math.max(S.h,0));
+/* ===== خريطة المستويات ===== */
+const nextLv=()=>{for(let i=0;i<6;i++)if(!S.badges.includes(i))return i;return 6};
+function renderMap(){const nx=nextLv();$('mapg').innerHTML=LV.map((l,i)=>{const d=S.badges.includes(i),lk=i>nx;return`<div class="lc ${lk?'lock':''} ${d?'done':''}"><p class="sb">${lk?'🔒':l.i}</p><h3>المستوى ${['الأول','الثاني','الثالث','الرابع','الخامس','السادس'][i]}: ${l.n}</h3><p>الهدف: ${l.g}</p><p>🏅 الشارة: ${l.b}</p><span class="st" style="background:${d?'#20a83a':lk?'#777':'#087BEF'}">${d?'مكتمل':lk?'مغلق':'مفتوح'}</span><br>${lk?'':`<button class="btn" onclick="startLv(${i})">${d?'إعادة':'ابدأ'}</button>`}</div>`}).join('')+(nx==6?`<div class="lc"><p class="sb">🚀</p><h3>المهمة الكبرى: فرز الملفات العشوائية!</h3><button class="btn gold" onclick="mission()">ابدأ المهمة</button></div>`:'')}
+/* ===== شاشة السؤال ===== */
+function startLv(i){S.lv=i;S.q=0;S.h=3;S.lok=0;S.lbad=0;show('game');qScreen()}
+const cur=()=>LV[S.lv].q[S.q];
+function hud(){const L=LV[S.lv];$('hudw').innerHTML=`<div class="hud"><span class="av">🧒</span><b>المستوى ${S.lv+1}: ${L.n}</b><span>النقاط: ${totXP(S.lv)+S.lok*10}</span><span>${hearts()}</span></div><div class="sub">السؤال ${S.q+1} من 5<div class="bar"><i style="width:${(S.q+(S.locked?1:0))*20}%"></i></div></div>`}
+function qScreen(){S.locked=false;S.sel=[];S.pairs={};hud();const Q=cur();let h=`<h2>${S.q+1}. ${Q.q}</h2>`;
+if(Q.t=='mc'||Q.t=='tf'){h+='<div class="opts">'+(Q.t=='tf'?TF:Q.o).map((o,i)=>`<button class="opt" onclick="pick(${i})">${Q.t=='mc'?'أب ج'[i]+') ':''}${o}</button>`).join('')+'</div>'}
+else if(Q.t=='match'){S.R=shuf(Q.p.map(p=>p[1]));h+=`<div class="cols"><div class="opts">${Q.p.map((p,i)=>`<button class="opt" id="L${i}" onclick="mL(${i})">${p[0]}</button>`).join('')}</div><div class="opts">${S.R.map((r,i)=>`<button class="opt" id="R${i}" onclick="mR(${i})">${r}</button>`).join('')}</div></div>`}
+else{S.O=shuf(Q.s);h+='<div class="opts">'+S.O.map((s,i)=>`<button class="opt" id="O${i}" onclick="oPick(${i})">${s}</button>`).join('')+'</div>'}
+$('qb').innerHTML=h}
+function pick(i){if(S.locked)return;S.locked=true;const Q=cur(),ok=i==Q.a;document.querySelectorAll('.opt').forEach((b,j)=>{b.disabled=true;if(j==i)b.classList.add(ok?'g':'r');else if(!ok&&j==Q.a)b.classList.add('g2')});fin(ok)}
+const PC=['#ff7043','#ab47bc','#26a69a','#fbc02d'];
+function mL(i){if(S.locked||S.pairs[i]!=null)return;S.selL=i;document.querySelectorAll('[id^=L]').forEach(b=>b.classList.remove('pk'));$('L'+i).classList.add('pk')}
+function mR(j){if(S.locked||S.selL==null||Object.values(S.pairs).includes(j))return;const i=S.selL;S.pairs[i]=j;S.selL=null;const c=PC[i];[$('L'+i),$('R'+j)].forEach(b=>{b.style.background=c;b.style.color='#fff';b.classList.remove('pk')});
+if(Object.keys(S.pairs).length==4){S.locked=true;const Q=cur();const ok=Q.p.every((p,k)=>S.R[S.pairs[k]]==p[1]);document.querySelectorAll('.opt').forEach(b=>b.disabled=true);fin(ok)}}
+function oPick(i){if(S.locked||S.sel.includes(i))return;S.sel.push(i);$('O'+i).innerHTML+=`<span class="num">${S.sel.length}</span>`;$('O'+i).classList.add('pk');
+if(S.sel.length==4){S.locked=true;document.querySelectorAll('.opt').forEach(b=>b.disabled=true);fin(S.sel.every((x,k)=>S.O[x]==cur().s[k]))}}
+function fin(ok){if(ok){S.lok++;sfx.right()}else{S.lbad++;S.h--;sfx.wrong()}hud();setTimeout(()=>fb(ok),900)}
+function fb(ok){const Q=cur();const ans=Q.t=='tf'?TF[Q.a]:Q.t=='mc'?Q.o[Q.a]:Q.t=='match'?'طابق كل جهاز بوظيفته الصحيحة':Q.s.map((s,i)=>(i+1)+'- '+s).join(' | ');
+ov(ok?`<div class="fb ok">${mascot('h',140)}<span style="font-size:2rem">⭐🎉⭐</span><h2>إجابة صحيحة! بطل!</h2><p>أحسنت يا بطل! إجابتك صحيحة ومتميزة!<br>لقد كسبت +10 نقاط XP واقتربت من شارة المستوى!</p><span class="xp">+10 XP</span><div class="bar" style="margin:12px 0"><i style="width:${(S.q+1)*20}%"></i></div><button class="btn big" onclick="nxt()">متابعة</button></div>`
+:`<div class="fb no">${mascot('t',140)}<h2>حاول مرة أخرى!</h2><p>لا بأس يا بطل! تذكر المعلومات جيدًا، واستفد من التلميح قبل الانتقال للسؤال التالي.<br><b style="color:var(--go)">الإجابة الصحيحة: ${ans}</b></p><p style="font-size:1.4rem">❤️ -1 Heart</p><button class="btn big" onclick="nxt()">متابعة</button></div>`);if(ok)confetti(50)}
+function nxt(){cov();if(S.h<=0)return over();S.q++;if(S.q>=5)return done();qScreen()}
+function over(){ov(`<div class="fb no">${mascot('t',130)}<h2>انتهت المحاولات! 💔</h2><p>نفدت القلوب. لا بأس يا بطل، ابدأ الرحلة من جديد وستنجح!</p><button class="btn big" onclick="restart()">إعادة بدء اللعبة من البداية</button></div>`)}
+function done(){const L=LV[S.lv];S.res[S.lv]={ok:S.lok,bad:S.lbad};const nw=!S.badges.includes(S.lv);if(nw)S.badges.push(S.lv);save();sfx.fan();confetti(220);if(nw)setTimeout(sfx.unlock,1800);
+const last=S.lv==5;ov(`<div class="fb"><h2>مبروك! اجتزت المستوى بنجاح 🎉</h2><div class="badge">${L.i}</div><h3>شارة ${L.b}</h3><p>🌟 نقاطك: ${totXP(-1)} XP</p><p>أحسنت يا بطل، واصل رحلتك!</p><button class="btn big" onclick="cov();${last?'mission()':'startLv(S.lv+1)'}">${last?'ابدأ المهمة الكبرى':'انتقل إلى المستوى التالي'}</button><button class="btn" onclick="cov();show('map');renderMap()">الخريطة</button></div>`);setTimeout(()=>confetti(120),900)}
+function restart(){cov();S.res={};S.badges=[];S.mres=null;S.fin=0;save();show('map');renderMap()}
+/* ===== المهمة الكبرى ===== */
+const FI=[['صورة رحلتنا.jpg','p'],['قصة قصيرة.docx','d'],['مشروع العلوم.pptx','s'],['رسمتي.png','p'],['واجب اللغة العربية.txt','d'],['عرض التوعية الرقمية.ppt','s'],['رسمتي.png','p']];
+const FO=[['p','الصور','🖼️','#f5a000'],['d','النصوص والوثائق','📄','#2fb04a'],['s','العروض التقديمية','📊','#d81b60']];
+const ico=n=>/png|jpg/.test(n)?'🖼️':/doc|txt/.test(n)?'📄':'📊';
+let M,MT;
+function mission(){M={ok:0,bad:0,att:3,t:60,n:7,end:0};sfx.qs();show('mis');
+$('mf').innerHTML=shuf(FI.map((f,i)=>[...f,i])).map(f=>`<div class="fi" data-c="${f[1]}">${ico(f[0])} ${f[0]}</div>`).join('');
+$('mfo').innerHTML=FO.map(f=>`<div class="fd" data-c="${f[0]}" style="background:${f[3]}"><b>${f[2]}</b>${f[1]}<div class="cnt" style="font-size:.9rem">0</div></div>`).join('');
+document.querySelectorAll('.fi').forEach(el=>{el.onpointerdown=e=>{if(M.end)return;e.preventDefault();el.setPointerCapture(e.pointerId);const r=el.getBoundingClientRect(),dx=e.clientX-r.left,dy=e.clientY-r.top;el.classList.add('drag');el.style.left=r.left+'px';el.style.top=r.top+'px';
+el.onpointermove=ev=>{el.style.left=ev.clientX-dx+'px';el.style.top=ev.clientY-dy+'px';el.style.pointerEvents='none';const t=document.elementFromPoint(ev.clientX,ev.clientY);el.style.pointerEvents='';document.querySelectorAll('.fd').forEach(f=>f.classList.toggle('hov',f==(t&&t.closest('.fd'))))};
+el.onpointerup=ev=>{el.onpointermove=el.onpointerup=null;el.style.pointerEvents='none';const t=document.elementFromPoint(ev.clientX,ev.clientY),f=t&&t.closest('.fd');el.style.pointerEvents='';document.querySelectorAll('.fd').forEach(x=>x.classList.remove('hov'));el.classList.remove('drag');el.style.left=el.style.top='';
+if(!f)return;if(f.dataset.c==el.dataset.c){M.ok++;sfx.right();el.remove();const c=f.querySelector('.cnt');c.textContent=+c.textContent+1+' ✅';confetti(25)}else{M.bad++;M.att--;sfx.wrong();el.style.background='#ffb4ab';setTimeout(()=>el.style.background='',700);alert('⚠️ هذا الملف ليس مكانه هنا! جرّب مجلدًا آخر.')}mh();if(M.ok==M.n||M.att<=0)endM()}}});
+mh();clearInterval(MT);MT=setInterval(()=>{if(--M.t<=0){M.t=0;endM()}mh()},1000)}
+function mh(){$('mh').innerHTML=`<span class="av">🧒</span><span>XP: ${M.ok*10}</span><span>${'❤️'.repeat(Math.max(M.att,0))}</span><span>المحاولات: ${Math.max(M.att,0)}</span><span>⏱️ ${M.t} ث</span>`;$('mb').style.width=M.ok/M.n*100+'%'}
+function endM(){if(M.end)return;M.end=1;clearInterval(MT);S.mres=M.ok;save();sfx.qw();confetti(160);
+ov(`<div class="fb ok">${mascot('h',130)}<h2>${M.ok==M.n?'أنت خبير الفرز والترتيب! 🏆':'انتهت المهمة!'}</h2><p>رتبت ${M.ok} من ${M.n} ملفات بنجاح</p><button class="btn big" onclick="cov();final()">عرض النتيجة النهائية</button></div>`)}
+/* ===== الشارات والنهاية ===== */
+function renderBadges(){$('bg').innerHTML=LV.map((l,i)=>{const h=S.badges.includes(i);return`<div class="lc"><div class="badge ${h?'':'lk'}">${l.i}</div><h3>${l.b}</h3><p>${h?'🎉 أحسنت! حصلت على الشارة':'🔒 لم تُكتسب بعد'}</p></div>`}).join('');if(S.badges.length)sfx.unlock()}
+function final(){S.fin=1;show('final');sfx.fin();confetti(300);setInterval(()=>S.fin&&$('final').classList.contains('on')&&confetti(40),2500);
+const r=Object.values(S.res),ok=r.reduce((a,b)=>a+b.ok,0),bad=r.reduce((a,b)=>a+b.bad,0);
+$('fm').innerHTML=mascot('h',150)+'<div style="font-size:3rem">🏆⭐🏆</div>'+`<p style="font-size:1.2rem;max-width:700px">لقد أكملت رحلتك الرقمية بنجاح! أصبحت الآن قادرًا على التعرف على ملحقات الأجهزة الإلكترونية، وتمييز وسائط التخزين، واتباع قواعد الأمان الرقمي، وتنظيم الملفات والمجلدات، وإنشاء مجلد جديد.<br><b style="color:var(--go)">أنت الآن بطل الملفات الرقمية!</b></p>`+`<div>${LV.map(l=>`<span style="font-size:2.2rem">${l.i}</span>`).join(' ')}</div>`;
+$('fs').style.color='var(--tx)';$('fs').innerHTML=`<h3 style="color:var(--tx);text-shadow:none">📊 نتيجتك</h3>مجموع النقاط: <b>${ok*10}</b> من 300 XP<br>الإجابات الصحيحة: <b>${ok}</b><br>الإجابات الخاطئة: <b>${bad}</b><br>الشارات المكتسبة: <b>${S.badges.length}</b> من 6<br>نتيجة المهمة الكبرى: <b>${S.mres==null?0:S.mres}</b> من 7`}
+renderMap();
+</script></body></html>
